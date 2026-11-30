@@ -1,0 +1,17 @@
+{
+  "name": "antigravity-usage-intelligence",
+  "displayName": "Antigravity Usage Intelligence (P3R × Starlight Catgirl)",
+  "version": "2.0.0",
+  "description": "Persona 3 Reload × 星光猫猫主题的 Antigravity 2.0 桌面端原生侧边栏插件（基于 Nir-Bhay/antigravity-usage-intelligence）：2.5K 无损立绘、WebGL2 流体动效与矢量转场、全历史/分时段 Token 用量统计、缓存命中与实时模型配额监控。",
+  "author": {
+    "name": "Nirbhay Hiwse (Upstream) · P3R × Starlight Catgirl Desktop Sidecar Adaptation",
+    "url": "https://github.com/Nir-Bhay/antigravity-usage-intelligence"
+  },
+  "repository": "https://github.com/xuu-xuu-xuu/antigravity-usage-intelligence-p3r",
+  "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "打开 Usage Intelligence 用量可视化面板",
+    "查看我本机累计消耗的所有 Token 与缓存节省",
+    "刷新统计缓存并检查模型剩余配额"
+  ]
+}
