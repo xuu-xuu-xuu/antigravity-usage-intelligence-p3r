@@ -217,6 +217,8 @@ export function injectSidecarBridge(html, boot = {}) {
         }
       }
 
+      const isZh = () => document.documentElement.dataset.lang === 'zh-CN';
+
       window.acquireVsCodeApi = function () {
         return {
           getState: () => state,
@@ -232,15 +234,15 @@ export function injectSidecarBridge(html, boot = {}) {
                 break;
               case 'exportJSON':
                 triggerDownload('antigravity-usage-stats.json', JSON.stringify(msg.data, null, 2), 'application/json;charset=utf-8');
-                if (typeof window.showToast === 'function') window.showToast('JSON exported');
+                if (typeof window.showToast === 'function') window.showToast(isZh() ? '已导出 JSON' : 'JSON exported');
                 break;
               case 'exportCSV':
                 exportCsv(msg.data);
-                if (typeof window.showToast === 'function') window.showToast('CSV exported');
+                if (typeof window.showToast === 'function') window.showToast(isZh() ? '已导出 CSV' : 'CSV exported');
                 break;
               case 'copyToClipboard': {
                 const text = msg.text || '';
-                const done = () => { if (typeof window.showToast === 'function') window.showToast(msg.toast || 'Copied!'); };
+                const done = () => { if (typeof window.showToast === 'function') window.showToast(msg.toast || (isZh() ? '已复制' : 'Copied!')); };
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                   navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
                 } else {
@@ -253,7 +255,7 @@ export function injectSidecarBridge(html, boot = {}) {
                 const targetUrl = BOOT.localUrl || window.location.href;
                 const w = window.open(targetUrl, '_blank', 'noopener,noreferrer');
                 if (!w && typeof window.showToast === 'function') {
-                  window.showToast('Open URL in browser: ' + targetUrl);
+                  window.showToast((isZh() ? '请在浏览器打开链接：' : 'Open URL in browser: ') + targetUrl);
                 }
                 break;
               }

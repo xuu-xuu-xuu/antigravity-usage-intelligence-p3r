@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:,">
-<title>Usage Intelligence · P3R × 星光猫猫</title>
+<title>用量监控 · P3R × 星光猫猫</title>
 <style id="p3r-theme-style">
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -508,9 +508,14 @@
   .p-menu-btn {
     position: relative; width: clamp(200px, 20cqw, 252px); background: none; border: none;
     font-family: inherit; font-size: clamp(32px, 3.6cqw, 48px); font-weight: 900; font-style: italic;
-    line-height: 0.94; letter-spacing: -0.02em;
+    line-height: 0.94; letter-spacing: -0.02em; white-space: nowrap;
     cursor: pointer; text-align: left;
     padding: 5px 18px 5px 16px; transform: none !important;
+  }
+  :root[data-lang="zh-CN"] .p-menu-btn {
+    font-size: clamp(28px, 3.1cqw, 40px);
+    line-height: 0.98;
+    letter-spacing: 0.02em;
   }
   /* Authentic P3R vertical cyan-to-ice depth ramp + subtle staggered fan offsets! */
   .p-menu-btn[data-idx="0"] { margin-left: 16px; color: #1ed6ff; }
@@ -829,6 +834,7 @@
     text-shadow: 1px 1px 0 #09031c;
     pointer-events: none;
   }
+  :root[data-lang="zh-CN"] .cal-d.td::before { content: '今日'; }
   .cal-d.has-dot::after {
     content: '';
     position: absolute;
@@ -1009,11 +1015,11 @@
     <div id="p3r-intro-splash" title="点击或按任意键跳过">
       <div class="splash-memento">Memento Mori</div>
       <div class="splash-poem">
-        Remember, You Will Die.<br>
-        Time never waits.<br>
-        It delivers all equally to the same end.
+        记住，人终有一死。<br>
+        时间从不等待。<br>
+        它平等地将万物引向同一个终点。
       </div>
-      <div class="splash-skip">CLICK OR PRESS ANY KEY</div>
+      <div class="splash-skip">点击或按任意键跳过</div>
     </div>
     <canvas id="p3r-splash-canvas" width="1280" height="720" aria-hidden="true"></canvas>
 
@@ -1050,10 +1056,10 @@
         <div class="w-tabs-wrap" id="w-tabs-wrap">
           <div id="w-tab-cursor"></div>
           <div class="w-tabs" id="w-tabs">
-            <button class="w-tab active is-cur" data-tab="main" type="button"><em>01</em>MAIN</button>
-            <button class="w-tab" data-tab="status" type="button"><em>02</em>STATUS</button>
-            <button class="w-tab" data-tab="models" type="button"><em>03</em>MODELS</button>
-            <button class="w-tab" data-tab="chronicle" type="button"><em>04</em>CALENDAR</button>
+            <button class="w-tab active is-cur" data-tab="main" type="button"><em>01</em>主览</button>
+            <button class="w-tab" data-tab="status" type="button"><em>02</em>状态</button>
+            <button class="w-tab" data-tab="models" type="button"><em>03</em>模型</button>
+            <button class="w-tab" data-tab="chronicle" type="button"><em>04</em>日历</button>
           </div>
         </div>
 
@@ -1064,10 +1070,10 @@
       </div>
 
       <div class="w-moon">
-        <span class="m-day" id="hud-date">--/-- ---</span>
+        <span class="m-day" id="hud-date">--/-- 周-</span>
         <span class="m-slash">/</span>
-        <b id="hud-quota">QUOTA --%</b>
-        <span class="m-pill" id="hud-tier">ULTRA LIVE</span>
+        <b id="hud-quota">配额 --%</b>
+        <span class="m-pill" id="hud-tier">实时监测</span>
       </div>
     </div>
 
@@ -1096,17 +1102,17 @@
               </svg>
             </div>
             <div class="p-menu-stack" id="p-menu-stack">
-              <button class="p-menu-btn is-cur" data-idx="0" data-goto="status" type="button"><span class="m-lbl">STATUS</span></button>
-              <button class="p-menu-btn" data-idx="1" data-goto="models" type="button"><span class="m-lbl">MODELS</span></button>
-              <button class="p-menu-btn" data-idx="2" data-goto="chronicle" type="button"><span class="m-lbl">CALENDAR</span></button>
-              <button class="p-menu-btn" data-idx="3" data-goto="chronicle" type="button"><span class="m-lbl">ARCHIVE</span></button>
+              <button class="p-menu-btn is-cur" data-idx="0" data-goto="status" type="button"><span class="m-lbl">状态明细</span></button>
+              <button class="p-menu-btn" data-idx="1" data-goto="models" type="button"><span class="m-lbl">模型排行</span></button>
+              <button class="p-menu-btn" data-idx="2" data-goto="chronicle" type="button"><span class="m-lbl">活跃日历</span></button>
+              <button class="p-menu-btn" data-idx="3" data-goto="chronicle" type="button"><span class="m-lbl">历史归档</span></button>
             </div>
           </div>
 
           <div class="p-main-right">
             <div class="p-wallet-card">
               <div class="p-wallet-num" id="main-total-num">-</div>
-              <div class="p-wallet-sub" id="main-total-sub">tokens in possession · -- sessions</div>
+              <div class="p-wallet-sub" id="main-total-sub">累计消耗 · -- 个会话</div>
             </div>
             <div class="p-party-rail" id="main-top-models"></div>
           </div>
@@ -1117,45 +1123,45 @@
       <section class="w-panel" id="panel-status">
         <div class="p-status-layout">
           <div class="zw-wing">
-            <div class="zw-w"><span>星光猫猫 · CARBON</span><span>SES <b id="st-ses" style="color:#3a11b5;font-style:italic;">-</b></span></div>
-            <div class="zw-b"><span>TOTAL TELEMETRY · 缓存命中 <em id="st-hit" style="color:#ffe600;font-style:italic;">--%</em></span><b id="st-tot">-</b></div>
-            <div class="zw-m"><i>LEADER</i><span style="color:#ee0028;font-style:italic;">Lv 99</span><span id="st-flagship">Gemini 4 Carbon</span></div>
+            <div class="zw-w"><span id="st-wing-title">星光猫猫 · 核心状态</span><span><span id="st-ses-lbl">会话</span> <b id="st-ses" style="color:#3a11b5;font-style:italic;">-</b></span></div>
+            <div class="zw-b"><span><span id="st-tot-lbl">全量统计 · 缓存命中</span> <em id="st-hit" style="color:#ffe600;font-style:italic;">--%</em></span><b id="st-tot">-</b></div>
+            <div class="zw-m"><i id="st-leader-lbl">主力</i><span style="color:#ee0028;font-style:italic;">Lv 99</span><span id="st-flagship">Gemini 4 Carbon</span></div>
           </div>
           <!-- Authentic P3R step_26_shot_8 Slanted Metric Ribbons with Tilted Micro-Stamps! -->
           <div class="st-list" id="st-list">
             <div class="st-row active" data-st="cache">
-              <span class="st-stamp">CACHE</span>
+              <span class="st-stamp">缓存</span>
               <span class="st-name">缓存命中</span>
               <span class="st-slash">/</span>
               <div class="st-meter">
-                <div class="st-meter-top"><span class="st-tag">SP SAVED</span><span class="st-val" id="st-ca">-</span></div>
+                <div class="st-meter-top"><span class="st-tag">缓存节省</span><span class="st-val" id="st-ca">-</span></div>
                 <div class="st-bar-trk"><div class="st-bar-fl" id="fl-ca" style="width:94%;"></div></div>
               </div>
             </div>
             <div class="st-row" data-st="input">
-              <span class="st-stamp">INPUT</span>
+              <span class="st-stamp">输入</span>
               <span class="st-name">输入消耗</span>
               <span class="st-slash">/</span>
               <div class="st-meter">
-                <div class="st-meter-top"><span class="st-tag">HP PROMPT</span><span class="st-val" id="st-in">-</span></div>
+                <div class="st-meter-top"><span class="st-tag">提示词输入</span><span class="st-val" id="st-in">-</span></div>
                 <div class="st-bar-trk"><div class="st-bar-fl" id="fl-in" style="width:74%;"></div></div>
               </div>
             </div>
             <div class="st-row" data-st="output">
-              <span class="st-stamp">OUTPUT</span>
+              <span class="st-stamp">输出</span>
               <span class="st-name">输出生成</span>
               <span class="st-slash">/</span>
               <div class="st-meter">
-                <div class="st-meter-top"><span class="st-tag">OUTPUT</span><span class="st-val gd" id="st-ou">-</span></div>
+                <div class="st-meter-top"><span class="st-tag">回复生成</span><span class="st-val gd" id="st-ou">-</span></div>
                 <div class="st-bar-trk"><div class="st-bar-fl gd" id="fl-ou" style="width:60%;"></div></div>
               </div>
             </div>
             <div class="st-row" data-st="think">
-              <span class="st-stamp">THINK</span>
+              <span class="st-stamp">思考</span>
               <span class="st-name">深度思考</span>
               <span class="st-slash">/</span>
               <div class="st-meter">
-                <div class="st-meter-top"><span class="st-tag">THEURGY</span><span class="st-val gd" id="st-th">-</span></div>
+                <div class="st-meter-top"><span class="st-tag">深度推理</span><span class="st-val gd" id="st-th">-</span></div>
                 <div class="st-bar-trk"><div class="st-bar-fl gd" id="fl-th" style="width:52%;"></div></div>
               </div>
             </div>
@@ -1166,15 +1172,15 @@
       <!-- 03 MODELS (Exact step_14_shot_4 PERSONA List + step_14_shot_5 Effect/Info Pills!) -->
       <section class="w-panel" id="panel-models">
         <div class="p-models-layout">
-          <div class="p-big-wm">MODELS</div>
+          <div class="p-big-wm" id="m-big-wm">模型排行</div>
           <div class="m-table" id="models-table"></div>
           <div class="p-effect-strip">
             <div class="p-eff-line">
-              <span class="pill-effect">Effect</span>
-              <span id="m-eff-text"><span class="p-delta-up">▲</span> 份额 <b id="m-bar-share" class="p-delta-gd">-</b> · 实时配额余量 <b id="m-bar-rem" style="color:#28e4ff;">-</b></span>
+              <span class="pill-effect" id="pill-effect-lbl">效果</span>
+              <span id="m-eff-text"><span class="p-delta-up">▲</span> <span id="m-eff-share-lbl">份额</span> <b id="m-bar-share" class="p-delta-gd">-</b> · <span id="m-eff-rem-lbl">实时配额余量</span> <b id="m-bar-rem" style="color:#28e4ff;">-</b></span>
             </div>
             <div class="p-eff-line">
-              <span class="pill-info">Info</span>
+              <span class="pill-info" id="pill-info-lbl">详情</span>
               <span id="m-info-text" style="color:#c4e8ff;font-weight:700;">点击上方任意模型行查看输入 / 缓存 / 输出详细构成。</span>
             </div>
           </div>
@@ -1185,19 +1191,19 @@
       <section class="w-panel" id="panel-chronicle">
         <div class="p-chron-layout">
           <div class="cal-wrap">
-            <div id="cal-eyebrow" style="font-size:10px;letter-spacing:0.18em;color:#ffffff;font-weight:900;font-style:italic;">CALENDAR 2026</div>
+            <div id="cal-eyebrow" style="font-size:10px;letter-spacing:0.18em;color:#ffffff;font-weight:900;font-style:italic;">2026 年历</div>
             <div class="cal-month-hero">
-              <button class="cal-m-btn" id="cal-prev-btn" type="button" title="上个月"><span class="cal-m-g" id="cal-m-prev">10</span><span class="cal-m-lb"><b>&lt;</b>LB</span></button>
+              <button class="cal-m-btn" id="cal-prev-btn" type="button" title="上个月"><span class="cal-m-g" id="cal-m-prev">10</span><span class="cal-m-lb" id="cal-prev-lbl"><b>&lt;</b>上月</span></button>
               <span class="cal-m-a" id="cal-m-cur">11</span>
-              <button class="cal-m-btn" id="cal-next-btn" type="button" title="下个月"><span class="cal-m-lb">RB<b>&gt;</b></span><span class="cal-m-g" id="cal-m-next">12</span></button>
+              <button class="cal-m-btn" id="cal-next-btn" type="button" title="下个月"><span class="cal-m-lb" id="cal-next-lbl">下月<b>&gt;</b></span><span class="cal-m-g" id="cal-m-next">12</span></button>
             </div>
             <div class="cal-grid" id="cal-grid"></div>
           </div>
           <div class="p-chron-spacer"></div>
           <div class="sess-slabs">
             <div class="jobs-head">
-              <span>SESSION ARCHIVE</span>
-              <b>LOGS</b>
+              <span id="jobs-head-sub">会话归档</span>
+              <b id="jobs-head-title">日志</b>
             </div>
             <div class="sess-slabs-list" id="sess-slabs-list"></div>
           </div>
@@ -1208,18 +1214,19 @@
     <!-- AUTHENTIC P3R BOTTOM-RIGHT 'Guide / Command' FOOTER (step_14_shot_1/4/5/9!) -->
     <div class="p3r-guide-footer">
       <div class="p3r-guide-prompt">
-        <span class="p3r-guide-tag">Command</span>
-        <span class="p3r-guide-txt" id="p3r-guide-txt">Select a telemetry panel</span>
+        <span class="p3r-guide-tag" id="p3r-guide-tag">操作指引</span>
+        <span class="p3r-guide-txt" id="p3r-guide-txt">选择要查看的统计面板</span>
       </div>
       <div class="p3r-guide-keys" id="range-grp">
-        <button class="cmd-btn" data-range="today" type="button"><span class="cmd-key">B</span>Today</button>
-        <button class="cmd-btn" data-range="7d" type="button"><span class="cmd-key">Y</span>7D</button>
-        <button class="cmd-btn" data-range="30d" type="button"><span class="cmd-key">X</span>30D</button>
-        <button class="cmd-btn active" data-range="all" type="button"><span class="cmd-key">A</span>All</button>
+        <button class="cmd-btn" data-range="today" type="button"><span class="cmd-key">B</span><span class="cmd-lbl">Today</span></button>
+        <button class="cmd-btn" data-range="7d" type="button"><span class="cmd-key">Y</span><span class="cmd-lbl">7D</span></button>
+        <button class="cmd-btn" data-range="30d" type="button"><span class="cmd-key">X</span><span class="cmd-lbl">30D</span></button>
+        <button class="cmd-btn active" data-range="all" type="button"><span class="cmd-key">A</span><span class="cmd-lbl">All</span></button>
         
-        <button class="cmd-btn" id="btn-sync" type="button" title="刷新实时用量"><span class="cmd-key">↻</span>Sync</button>
-        <button class="cmd-btn" id="btn-rebuild" type="button" title="重建全量索引"><span class="cmd-key">⚡</span>Rebuild</button>
-        <button class="cmd-btn" id="btn-csv" type="button" title="导出 CSV"><span class="cmd-key">⇣</span>CSV</button>
+        <button class="cmd-btn" id="btn-sync" type="button" title="刷新实时用量"><span class="cmd-key">↻</span><span class="cmd-lbl">Sync</span></button>
+        <button class="cmd-btn" id="btn-rebuild" type="button" title="重建全量索引"><span class="cmd-key">⚡</span><span class="cmd-lbl">Rebuild</span></button>
+        <button class="cmd-btn" id="btn-csv" type="button" title="导出 CSV"><span class="cmd-key">⇣</span><span class="cmd-lbl">CSV</span></button>
+        <button class="cmd-btn" id="btn-lang" type="button" title="切换语言 / Switch Language (L)"><span class="cmd-key">L</span><span class="cmd-lbl" id="lbl-lang">中/EN</span></button>
       </div>
     </div>
 
@@ -1228,27 +1235,27 @@
     <aside class="s-drawer" id="s-drawer">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
         <div>
-          <div id="d-proj" style="font-size:9.5px;letter-spacing:0.14em;color:#28e4ff;font-weight:800;">SESSION</div>
+          <div id="d-proj" style="font-size:9.5px;letter-spacing:0.14em;color:#28e4ff;font-weight:800;">会话详情</div>
           <div id="d-title" style="font-size:15px;font-weight:900;font-style:italic;margin-top:2px;line-height:1.2;">-</div>
         </div>
-        <button class="cmd-btn" id="d-close" type="button"><span class="cmd-key">B</span>Close</button>
+        <button class="cmd-btn" id="d-close" type="button"><span class="cmd-key">B</span><span id="d-close-lbl">关闭</span></button>
       </div>
       <div id="d-tot" style="font-size:32px;font-weight:900;font-style:italic;color:#ffffff;line-height:0.95;">-</div>
-      <div class="d-kv">
-        <span>MODEL</span><b id="d-mod">-</b>
-        <span>TURNS</span><b id="d-trn">-</b>
-        <span>INPUT</span><b id="d-in" style="color:#84f0ff;">-</b>
-        <span>CACHED</span><b id="d-ca" style="color:#c77dff;">-</b>
-        <span>OUTPUT</span><b id="d-ou" style="color:#28e4ff;">-</b>
-        <span>THINK</span><b id="d-th" style="color:#ffe600;">-</b>
+      <div class="d-kv" id="d-kv">
+        <span>模型</span><b id="d-mod">-</b>
+        <span>轮次时长</span><b id="d-trn">-</b>
+        <span>输入</span><b id="d-in" style="color:#84f0ff;">-</b>
+        <span>缓存</span><b id="d-ca" style="color:#c77dff;">-</b>
+        <span>输出</span><b id="d-ou" style="color:#28e4ff;">-</b>
+        <span>思考</span><b id="d-th" style="color:#ffe600;">-</b>
       </div>
       <div id="d-id" style="font-family:Consolas,monospace;font-size:10px;color:#c77dff;word-break:break-all;">-</div>
       <div style="display:flex;gap:8px;margin-top:auto;">
-        <button class="d-action-btn" id="d-copy-id" type="button">COPY ID</button>
-        <button class="d-action-btn sec" id="d-copy-md" type="button">COPY MD</button>
+        <button class="d-action-btn" id="d-copy-id" type="button">复制 ID</button>
+        <button class="d-action-btn sec" id="d-copy-md" type="button">复制摘要</button>
       </div>
     </aside>
-    <div class="w-toast" id="w-toast">OK</div>
+    <div class="w-toast" id="w-toast">完成</div>
   </div>
   </div>
 
@@ -1269,12 +1276,186 @@
       models: '82% center',
       chronicle: '52% center'
     };
-    const GUIDE_COPY = {
-      main: 'Select a telemetry panel',
-      status: 'Inspect token breakdown & cache efficiency',
-      models: 'Which model telemetry do you want to inspect?',
-      chronicle: 'Which daily chronicle or session do you want to view?'
+    const I18N = {
+      en: {
+        pageTitle: 'Usage Intelligence · P3R × Starlight Catgirl',
+        splashTitle: 'Click or press any key to skip',
+        splashPoem: 'Remember, You Will Die.<br>Time never waits.<br>It delivers all equally to the same end.',
+        splashSkip: 'CLICK OR PRESS ANY KEY',
+        lbTitle: 'Previous panel (Q / ←)',
+        rbTitle: 'Next panel (E / →)',
+        tabs: { main: 'MAIN', status: 'STATUS', models: 'MODELS', chronicle: 'CALENDAR' },
+        mainMenu: ['STATUS', 'MODELS', 'CALENDAR', 'ARCHIVE'],
+        dows: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
+        calDows: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'],
+        calEyebrow: (yr) => `CALENDAR ${yr}`,
+        calPrevTitle: 'Previous month',
+        calNextTitle: 'Next month',
+        calPrevLabel: '<b>&lt;</b>LB',
+        calNextLabel: 'RB<b>&gt;</b>',
+        hudQuota: (pct) => `QUOTA ${pct}%`,
+        hudTierLive: (tier) => `${tier} LIVE`,
+        hudTierWindow: '5H WINDOW',
+        mainTotalSub: (ses, hit) => `in possession · ${ses} sessions · ${hit}% hit`,
+        noModelMain: 'NO MODEL ACTIVITY IN RANGE',
+        stWingTitle: 'STARLIGHT CATGIRL · CARBON',
+        stSesLbl: 'SES',
+        stTotLbl: 'TOTAL TELEMETRY · CACHE HIT',
+        stLeaderLbl: 'LEADER',
+        stRows: {
+          cache:  { stamp: 'CACHE',  name: 'Cache Hit',  tag: 'SP SAVED' },
+          input:  { stamp: 'INPUT',  name: 'Input',      tag: 'HP PROMPT' },
+          output: { stamp: 'OUTPUT', name: 'Output',     tag: 'OUTPUT' },
+          think:  { stamp: 'THINK',  name: 'Thinking',   tag: 'THEURGY' }
+        },
+        modelsWatermark: 'MODELS',
+        pillEffect: 'Effect',
+        pillInfo: 'Info',
+        effShareLbl: 'Share',
+        effRemLbl: 'Live Quota Remaining',
+        modelsEmptyArcana: 'NONE',
+        modelsEmptyText: 'NO MODEL TELEMETRY IN RANGE',
+        modelsEmptyInfo: 'No model calls found in the selected range.',
+        modelInfoFmt: (m) => `IN ${fmtNum(m.input)} · CACHE ${fmtNum(m.cached)} · OUT ${fmtNum(m.output)} · ${m.turns || 0} Turns`,
+        arcana: {
+          carbon: 'FOOL', neon: 'STAR', hydrogen: 'CHARIOT', argon: 'EMPEROR', claude: 'EMPRESS', flash: 'HERMIT',
+          fallback: ['JUSTICE', 'MOON', 'SUN', 'FORTUNE']
+        },
+        jobsHeadSub: 'SESSION ARCHIVE',
+        jobsHeadTitle: 'LOGS',
+        sessionsEmptyTitle: 'NO SESSIONS IN RANGE',
+        sessionsEmptySub: 'Switch time range below to view all records',
+        guideTag: 'Command',
+        guideCopy: {
+          main: 'Select a telemetry panel',
+          status: 'Inspect token breakdown & cache efficiency',
+          models: 'Which model telemetry do you want to inspect?',
+          chronicle: 'Which daily chronicle or session do you want to view?'
+        },
+        ranges: { today: 'Today', '7d': '7D', '30d': '30D', all: 'All' },
+        btnSync: 'Sync',
+        btnSyncTitle: 'Refresh live telemetry',
+        btnRebuild: 'Rebuild',
+        btnRebuildTitle: 'Rebuild full index',
+        btnCsv: 'CSV',
+        btnCsvTitle: 'Export CSV',
+        langBtnLabel: 'EN/中',
+        langBtnTitle: 'Switch Language / 切换语言 (L)',
+        drawerClose: 'Close',
+        drawerProjDefault: 'GENERAL',
+        drawerKv: ['MODEL', 'TURNS', 'INPUT', 'CACHED', 'OUTPUT', 'THINK'],
+        drawerCopyId: 'COPY ID',
+        drawerCopyMd: 'COPY MD',
+        durationFmt: (sec) => (sec ? Math.max(1, Math.round(sec / 60)) + 'm' : '<1m'),
+        turnFmt: (turns, dur) => `${turns}T · ${dur}`,
+        mdSummary: (s) => `### ${s.title}\n- Total: **${fmtNum(s.total_tokens)}** (In ${fmtNum(s.input_tokens)} / Cache ${fmtNum(s.cached_tokens)} / Out ${fmtNum(s.output_tokens)})`,
+        toastCopiedId: 'COPIED SESSION ID',
+        toastCopiedMd: 'COPIED MARKDOWN',
+        toastDateTokens: (ds, tot) => `${ds} · ${fmtNum(tot)} TOKENS`,
+        toastRange: (r) => `RANGE · ${r.toUpperCase()}`,
+        toastSyncing: 'SYNCING TELEMETRY...',
+        toastRebuilding: 'REBUILDING FULL INDEX...',
+        toastSyncErr: (msg) => 'SYNC ERROR: ' + msg,
+        toastLangSwitched: 'LANGUAGE · ENGLISH'
+      },
+      'zh-CN': {
+        pageTitle: '用量监控 · P3R × 星光猫猫',
+        splashTitle: '点击或按任意键跳过',
+        splashPoem: '记住，人终有一死。<br>时间从不等待。<br>它平等地将万物引向同一个终点。',
+        splashSkip: '点击或按任意键跳过',
+        lbTitle: '上一面板 (Q / ←)',
+        rbTitle: '下一面板 (E / →)',
+        tabs: { main: '主览', status: '状态', models: '模型', chronicle: '日历' },
+        mainMenu: ['状态明细', '模型排行', '活跃日历', '历史归档'],
+        dows: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+        calDows: ['日', '一', '二', '三', '四', '五', '六'],
+        calEyebrow: (yr) => `${yr} 年历`,
+        calPrevTitle: '上个月',
+        calNextTitle: '下个月',
+        calPrevLabel: '<b>&lt;</b>上月',
+        calNextLabel: '下月<b>&gt;</b>',
+        hudQuota: (pct) => `配额 ${pct}%`,
+        hudTierLive: (tier) => `${tier} 实时`,
+        hudTierWindow: '5小时窗口',
+        mainTotalSub: (ses, hit) => `累计消耗 · ${ses} 个会话 · 缓存命中 ${hit}%`,
+        noModelMain: '当前时间范围内暂无模型记录',
+        stWingTitle: '星光猫猫 · 核心状态',
+        stSesLbl: '会话',
+        stTotLbl: '全量统计 · 缓存命中',
+        stLeaderLbl: '主力',
+        stRows: {
+          cache:  { stamp: '缓存', name: '缓存命中', tag: '缓存节省' },
+          input:  { stamp: '输入', name: '输入消耗', tag: '提示词输入' },
+          output: { stamp: '输出', name: '输出生成', tag: '回复生成' },
+          think:  { stamp: '思考', name: '深度思考', tag: '深度推理' }
+        },
+        modelsWatermark: '模型排行',
+        pillEffect: '效果',
+        pillInfo: '详情',
+        effShareLbl: '份额',
+        effRemLbl: '实时配额余量',
+        modelsEmptyArcana: '无',
+        modelsEmptyText: '当前范围内暂无模型数据',
+        modelsEmptyInfo: '当前筛选范围内暂无模型调用记录。',
+        modelInfoFmt: (m) => `输入 ${fmtNum(m.input)} · 缓存 ${fmtNum(m.cached)} · 输出 ${fmtNum(m.output)} · ${m.turns || 0} 轮`,
+        arcana: {
+          carbon: '愚者', neon: '星星', hydrogen: '战车', argon: '皇帝', claude: '女皇', flash: '隐者',
+          fallback: ['正义', '月亮', '太阳', '命运']
+        },
+        jobsHeadSub: '会话归档',
+        jobsHeadTitle: '日志',
+        sessionsEmptyTitle: '当前范围内暂无会话记录',
+        sessionsEmptySub: '切换底部时间范围查看全部记录',
+        guideTag: '操作指引',
+        guideCopy: {
+          main: '选择要查看的统计面板',
+          status: '查看 Token 构成与缓存命中效率',
+          models: '选择要查看详情的模型统计',
+          chronicle: '选择日期或会话查看详细日志'
+        },
+        ranges: { today: '今日', '7d': '近7天', '30d': '近30天', all: '全部' },
+        btnSync: '刷新',
+        btnSyncTitle: '刷新实时用量',
+        btnRebuild: '重建',
+        btnRebuildTitle: '重建全量索引',
+        btnCsv: '导出CSV',
+        btnCsvTitle: '导出 CSV',
+        langBtnLabel: '中/EN',
+        langBtnTitle: '切换语言 / Switch Language (L)',
+        drawerClose: '关闭',
+        drawerProjDefault: '通用',
+        drawerKv: ['模型', '轮次时长', '输入', '缓存', '输出', '思考'],
+        drawerCopyId: '复制 ID',
+        drawerCopyMd: '复制摘要',
+        durationFmt: (sec) => (sec ? Math.max(1, Math.round(sec / 60)) + '分' : '<1分'),
+        turnFmt: (turns, dur) => `${turns} 轮 · ${dur}`,
+        mdSummary: (s) => `### ${s.title}\n- 总消耗: **${fmtNum(s.total_tokens)}** (输入 ${fmtNum(s.input_tokens)} / 缓存 ${fmtNum(s.cached_tokens)} / 输出 ${fmtNum(s.output_tokens)})`,
+        toastCopiedId: '已复制会话 ID',
+        toastCopiedMd: '已复制 Markdown 摘要',
+        toastDateTokens: (ds, tot) => `${ds} · ${fmtNum(tot)} Tokens`,
+        toastRange: (r) => `时间范围 · ${(I18N['zh-CN'].ranges[r] || r)}`,
+        toastSyncing: '正在同步实时数据...',
+        toastRebuilding: '正在重建全量索引...',
+        toastSyncErr: (msg) => '同步失败：' + msg,
+        toastLangSwitched: '已切换为简体中文'
+      }
     };
+    const LANG_STORAGE_KEY = 'antigravity_p3r_locale';
+    function getSavedLang() {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === 'en' || saved === 'zh-CN') return saved;
+      } catch (_) {}
+      try {
+        const st = vscode && vscode.getState && vscode.getState();
+        if (st && (st.lang === 'en' || st.lang === 'zh-CN')) return st.lang;
+      } catch (_) {}
+      return /^zh/i.test(navigator.language || '') ? 'zh-CN' : 'en';
+    }
+    let currentLang = getSavedLang();
+    document.documentElement.lang = currentLang;
+    document.documentElement.dataset.lang = currentLang;
+    const L = () => I18N[currentLang] || I18N.en;
     const TAB_ORDER = ['main', 'status', 'models', 'chronicle'];
 
     const STAGE_W = 1280;
@@ -2212,6 +2393,8 @@
         cycleTab(1);
       } else if (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4') {
         setTab(TAB_ORDER[Number(e.key) - 1]);
+      } else if (e.key === 'l' || e.key === 'L') {
+        toggleLocale();
       }
     });
 
@@ -2479,7 +2662,7 @@
       const targetTabBtn = tabBtns.find((b) => b.dataset.tab === tab);
       tabBtns.forEach((b) => b.classList.toggle('active', b === targetTabBtn));
       moveTabCursor(targetTabBtn);
-      $('p3r-guide-txt').textContent = GUIDE_COPY[tab] || GUIDE_COPY.main;
+      $('p3r-guide-txt').textContent = L().guideCopy[tab] || L().guideCopy.main;
 
       let clickOrigin = null;
       if (evt && typeof evt.clientX === 'number' && (evt.clientX || evt.clientY)) {
@@ -2519,11 +2702,12 @@
     let latestDayMap = {};
 
     function renderCalendar() {
+      const t = L();
       const yr = calYear, mo = calMonth;
       const daysInMo = new Date(yr, mo + 1, 0).getDate();
       const firstDow = new Date(yr, mo, 1).getDay();
       const now = new Date();
-      $('cal-eyebrow').textContent = `CALENDAR ${yr}`;
+      $('cal-eyebrow').textContent = t.calEyebrow(yr);
       $('cal-m-prev').textContent = ((mo + 11) % 12) + 1;
       $('cal-m-cur').textContent = mo + 1;
       $('cal-m-next').textContent = ((mo + 1) % 12) + 1;
@@ -2535,7 +2719,7 @@
       const peakDates = new Set(moTotals.slice(0, 3).filter(([, v]) => v.total > 0).map(([k]) => k));
       const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
-      let calHtml = ['SUN','MON','TUE','WED','THU','FRI','SAT'].map((d, i) => `<div class="cal-dow${i === 0 ? ' sun' : ''}">${d}</div>`).join('');
+      let calHtml = t.calDows.map((d, i) => `<div class="cal-dow${i === 0 ? ' sun' : ''}">${d}</div>`).join('');
       for (let pad = 0; pad < firstDow; pad++) calHtml += '<div></div>';
       for (let d = 1; d <= daysInMo; d++) {
         const slot = firstDow + d - 1;
@@ -2560,7 +2744,7 @@
           calGrid.querySelectorAll('.cal-d.selected').forEach((c) => c.classList.remove('selected'));
           cell.classList.add('selected');
           spawnPrismBurst(e.clientX, e.clientY);
-          window.showToast(`${ds} · ${fmtNum(rec ? rec.total : 0)} TOKENS`);
+          window.showToast(L().toastDateTokens(ds, rec ? rec.total : 0));
           if (vscode) {
             document.querySelectorAll('#range-grp .cmd-btn[data-range]').forEach((b) => b.classList.remove('active'));
             vscode.postMessage({ command: 'fetchStats', start: ds, end: ds });
@@ -2584,7 +2768,7 @@
 
     function updateDateClock() {
       const now = new Date();
-      const dows = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const dows = L().dows;
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const dd = String(now.getDate()).padStart(2, '0');
       $('hud-date').textContent = `${mm}/${dd} ${dows[now.getDay()]}`;
@@ -2595,6 +2779,7 @@
     function renderUI(data) {
       if (!data) return;
       currentData = data;
+      const t = L();
       const s = data.summary || {};
       const lq = data.live_quota || null;
       const models = data.models_list || [];
@@ -2602,14 +2787,14 @@
 
       const gemRem = lq?.gemini?.remaining_pct ?? Math.max(0, Math.round(100 - (data.quota?.gemini?.pct || 0)));
       const cldRem = lq?.claude?.remaining_pct ?? Math.max(0, Math.round(100 - (data.quota?.claude?.pct || 0)));
-      $('hud-quota').textContent = `QUOTA ${gemRem}%`;
+      $('hud-quota').textContent = t.hudQuota(gemRem);
       $('hud-tier').textContent = lq?.is_live
-        ? ((lq.tier_name || 'LIVE').replace(/^Google\s+(AI\s+)?/i, '').toUpperCase() + ' LIVE')
-        : '5H WINDOW';
+        ? t.hudTierLive((lq.tier_name || 'LIVE').replace(/^Google\s+(AI\s+)?/i, '').toUpperCase())
+        : t.hudTierWindow;
 
       // 01 MAIN: Wallet Card + Dual-Bar P3R Party-Style Model Cards
       $('main-total-num').textContent = Number(s.total_tokens || 0).toLocaleString();
-      $('main-total-sub').textContent = `in possession · ${s.total_sessions || sessions.length || 0} sessions · ${s.cache_hit_rate_pct ?? 0}% hit`;
+      $('main-total-sub').textContent = t.mainTotalSub(s.total_sessions || sessions.length || 0, s.cache_hit_rate_pct ?? 0);
       const topBox = $('main-top-models');
       topBox.innerHTML = models.slice(0, 3).map((m) => {
         const isClaude = /claude/i.test(m.name);
@@ -2626,7 +2811,7 @@
               <div class="p-dbar-trk"><div class="p-dbar-gd" style="width:${rem}%;"></div></div>
             </div>
           </div>`;
-      }).join('') || '<div class="p-party-card"><div class="p-pc-top"><span class="p-pc-name">NO MODEL ACTIVITY IN RANGE</span></div></div>';
+      }).join('') || `<div class="p-party-card"><div class="p-pc-top"><span class="p-pc-name">${esc(t.noModelMain)}</span></div></div>`;
       topBox.querySelectorAll('[data-goto-models]').forEach((el) => el.addEventListener('click', (e) => setTab('models', e)));
 
       // 02 STATUS
@@ -2648,13 +2833,14 @@
 
       // 03 MODELS (Exact Persona List Anatomy: Arcana Pill + Lv/Share + Model Name + Total)
       const arcanaFor = (n, i) => {
-        if (/carbon/i.test(n)) return 'FOOL';
-        if (/neon/i.test(n)) return 'STAR';
-        if (/hydrogen/i.test(n)) return 'CHARIOT';
-        if (/argon/i.test(n)) return 'EMPEROR';
-        if (/claude/i.test(n)) return 'EMPRESS';
-        if (/flash/i.test(n)) return 'HERMIT';
-        return ['JUSTICE', 'MOON', 'SUN', 'FORTUNE'][i % 4];
+        const a = t.arcana;
+        if (/carbon/i.test(n)) return a.carbon;
+        if (/neon/i.test(n)) return a.neon;
+        if (/hydrogen/i.test(n)) return a.hydrogen;
+        if (/argon/i.test(n)) return a.argon;
+        if (/claude/i.test(n)) return a.claude;
+        if (/flash/i.test(n)) return a.flash;
+        return a.fallback[i % a.fallback.length];
       };
       const mTable = $('models-table');
       const prevModelScroll = mTable.scrollTop;
@@ -2667,13 +2853,13 @@
           <span class="m-name">· ${esc(m.name)}</span>
           <span class="m-tot">${fmtNum(m.total)}</span>
         </div>
-      `).join('') || '<div class="m-row"><span class="m-arcana">NONE</span><span class="m-lv">-</span><span class="m-name">NO MODEL TELEMETRY IN RANGE</span><span class="m-tot">0</span></div>';
+      `).join('') || `<div class="m-row"><span class="m-arcana">${esc(t.modelsEmptyArcana)}</span><span class="m-lv">-</span><span class="m-name">${esc(t.modelsEmptyText)}</span><span class="m-tot">0</span></div>`;
       mTable.scrollTop = prevModelScroll;
       const applyModelInfo = (m) => {
         if (!m) {
           $('m-bar-share').textContent = '0%';
           $('m-bar-rem').textContent = gemRem + '%';
-          $('m-info-text').textContent = '当前筛选范围内暂无模型调用记录。';
+          $('m-info-text').textContent = L().modelsEmptyInfo;
           return;
         }
         selectedModelName = m.name;
@@ -2681,7 +2867,7 @@
         const rem = isClaude ? cldRem : gemRem;
         $('m-bar-share').textContent = m.share_pct + '%';
         $('m-bar-rem').textContent = rem + '%';
-        $('m-info-text').textContent = `IN ${fmtNum(m.input)} · CACHE ${fmtNum(m.cached)} · OUT ${fmtNum(m.output)} · ${m.turns || 0} Turns`;
+        $('m-info-text').textContent = L().modelInfoFmt(m);
       };
       applyModelInfo(topModels[activeModelIdx]);
       mTable.querySelectorAll('.m-row[data-idx]').forEach((row) => {
@@ -2710,7 +2896,7 @@
           </div>
           <span class="s-slab-v">${fmtNum(ss.total_tokens)}</span>
         </div>
-      `).join('') || '<div class="s-slab"><div class="s-slab-meta"><span class="s-slab-t">NO SESSIONS IN RANGE</span><span class="s-slab-sub">切换底部时间范围查看全部记录</span></div><span class="s-slab-v">0</span></div>';
+      `).join('') || `<div class="s-slab"><div class="s-slab-meta"><span class="s-slab-t">${esc(t.sessionsEmptyTitle)}</span><span class="s-slab-sub">${esc(t.sessionsEmptySub)}</span></div><span class="s-slab-v">0</span></div>`;
       sList.scrollTop = prevSessScroll;
       sList.querySelectorAll('.s-slab[data-sidx]').forEach((slab) => {
         slab.addEventListener('click', (e) => {
@@ -2727,13 +2913,14 @@
     }
 
     function openSessionDrawer(ss) {
+      const t = L();
       selectedSession = ss;
-      $('d-proj').textContent = `${ss.project || 'GENERAL'} · ${ss.date || ''}`;
+      $('d-proj').textContent = `${ss.project || t.drawerProjDefault} · ${ss.date || ''}`;
       $('d-title').textContent = ss.title || ss.convo_id;
       $('d-tot').textContent = fmtNum(ss.total_tokens);
       $('d-mod').textContent = ss.model || '-';
-      const mins = ss.duration_sec ? Math.max(1, Math.round(ss.duration_sec / 60)) + 'm' : '<1m';
-      $('d-trn').textContent = `${ss.turn_count || 0}T · ${mins}`;
+      const dur = t.durationFmt(ss.duration_sec);
+      $('d-trn').textContent = t.turnFmt(ss.turn_count || 0, dur);
       $('d-in').textContent = fmtNum(ss.input_tokens);
       $('d-ca').textContent = fmtNum(ss.cached_tokens);
       $('d-ou').textContent = fmtNum(ss.output_tokens);
@@ -2750,15 +2937,16 @@
     $('s-drawer-bd').addEventListener('click', closeDrawer);
     $('d-copy-id').addEventListener('click', () => {
       if (!selectedSession) return;
-      if (vscode) vscode.postMessage({ command: 'copyToClipboard', text: selectedSession.convo_id, toast: 'COPIED SESSION ID' });
-      else if (navigator.clipboard) { navigator.clipboard.writeText(selectedSession.convo_id); window.showToast('COPIED SESSION ID'); }
+      const msg = L().toastCopiedId;
+      if (vscode) vscode.postMessage({ command: 'copyToClipboard', text: selectedSession.convo_id, toast: msg });
+      else if (navigator.clipboard) { navigator.clipboard.writeText(selectedSession.convo_id); window.showToast(msg); }
     });
     $('d-copy-md').addEventListener('click', () => {
       if (!selectedSession) return;
-      const s = selectedSession;
-      const md = `### ${s.title}\n- Total: **${fmtNum(s.total_tokens)}** (In ${fmtNum(s.input_tokens)} / Cache ${fmtNum(s.cached_tokens)} / Out ${fmtNum(s.output_tokens)})`;
-      if (vscode) vscode.postMessage({ command: 'copyToClipboard', text: md, toast: 'COPIED MARKDOWN' });
-      else if (navigator.clipboard) { navigator.clipboard.writeText(md); window.showToast('COPIED MARKDOWN'); }
+      const md = L().mdSummary(selectedSession);
+      const msg = L().toastCopiedMd;
+      if (vscode) vscode.postMessage({ command: 'copyToClipboard', text: md, toast: msg });
+      else if (navigator.clipboard) { navigator.clipboard.writeText(md); window.showToast(msg); }
     });
 
     function rangeDates(r) {
@@ -2778,23 +2966,132 @@
         document.querySelectorAll('#cal-grid .cal-d.selected').forEach((c) => c.classList.remove('selected'));
         spawnPrismBurst(e.clientX, e.clientY);
         const { start, end } = rangeDates(activeRange);
-        window.showToast('RANGE · ' + activeRange.toUpperCase());
+        window.showToast(L().toastRange(activeRange));
         if (vscode) vscode.postMessage({ command: 'fetchStats', start, end });
       });
     });
     if ($('btn-sync')) $('btn-sync').addEventListener('click', (e) => {
       spawnPrismBurst(e.clientX, e.clientY);
-      window.showToast('SYNCING TELEMETRY...');
+      window.showToast(L().toastSyncing);
       if (vscode) vscode.postMessage({ command: 'refresh' });
     });
     if ($('btn-rebuild')) $('btn-rebuild').addEventListener('click', (e) => {
       spawnPrismBurst(e.clientX, e.clientY);
-      window.showToast('REBUILDING FULL INDEX...');
+      window.showToast(L().toastRebuilding);
       if (vscode) vscode.postMessage({ command: 'rebuild' });
     });
     if ($('btn-csv')) $('btn-csv').addEventListener('click', () => {
       if (currentData && vscode) vscode.postMessage({ command: 'exportCSV', data: currentData });
     });
+
+    function applyLocale(lang, showNotification) {
+      currentLang = (lang === 'zh-CN') ? 'zh-CN' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dataset.lang = currentLang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
+      try {
+        if (vscode && vscode.getState && vscode.setState) {
+          vscode.setState({ ...(vscode.getState() || {}), lang: currentLang });
+        }
+      } catch (_) {}
+
+      const t = L();
+      document.title = t.pageTitle;
+      if (introSplash) {
+        introSplash.title = t.splashTitle;
+        const poemEl = introSplash.querySelector('.splash-poem');
+        const skipEl = introSplash.querySelector('.splash-skip');
+        if (poemEl) poemEl.innerHTML = t.splashPoem;
+        if (skipEl) skipEl.textContent = t.splashSkip;
+      }
+      if ($('btn-lb')) $('btn-lb').title = t.lbTitle;
+      if ($('btn-rb')) $('btn-rb').title = t.rbTitle;
+      tabBtns.forEach((b) => {
+        const key = b.dataset.tab;
+        const num = TAB_ORDER.indexOf(key) + 1;
+        b.innerHTML = `<em>0${num}</em>${esc(t.tabs[key] || key)}`;
+      });
+      menuBtns.forEach((b, idx) => {
+        const lbl = b.querySelector('.m-lbl');
+        if (lbl && t.mainMenu[idx]) lbl.textContent = t.mainMenu[idx];
+      });
+
+      if ($('st-wing-title')) $('st-wing-title').textContent = t.stWingTitle;
+      if ($('st-ses-lbl')) $('st-ses-lbl').textContent = t.stSesLbl;
+      if ($('st-tot-lbl')) $('st-tot-lbl').textContent = t.stTotLbl;
+      if ($('st-leader-lbl')) $('st-leader-lbl').textContent = t.stLeaderLbl;
+      document.querySelectorAll('#st-list .st-row').forEach((row) => {
+        const cfg = t.stRows[row.dataset.st];
+        if (!cfg) return;
+        const stamp = row.querySelector('.st-stamp');
+        const name = row.querySelector('.st-name');
+        const tag = row.querySelector('.st-tag');
+        if (stamp) stamp.textContent = cfg.stamp;
+        if (name) name.textContent = cfg.name;
+        if (tag) tag.textContent = cfg.tag;
+      });
+
+      if ($('m-big-wm')) $('m-big-wm').textContent = t.modelsWatermark;
+      if ($('pill-effect-lbl')) $('pill-effect-lbl').textContent = t.pillEffect;
+      if ($('pill-info-lbl')) $('pill-info-lbl').textContent = t.pillInfo;
+      if ($('m-eff-share-lbl')) $('m-eff-share-lbl').textContent = t.effShareLbl;
+      if ($('m-eff-rem-lbl')) $('m-eff-rem-lbl').textContent = t.effRemLbl;
+
+      if ($('cal-prev-btn')) $('cal-prev-btn').title = t.calPrevTitle;
+      if ($('cal-next-btn')) $('cal-next-btn').title = t.calNextTitle;
+      if ($('cal-prev-lbl')) $('cal-prev-lbl').innerHTML = t.calPrevLabel;
+      if ($('cal-next-lbl')) $('cal-next-lbl').innerHTML = t.calNextLabel;
+      if ($('jobs-head-sub')) $('jobs-head-sub').textContent = t.jobsHeadSub;
+      if ($('jobs-head-title')) $('jobs-head-title').textContent = t.jobsHeadTitle;
+
+      if ($('p3r-guide-tag')) $('p3r-guide-tag').textContent = t.guideTag;
+      if ($('p3r-guide-txt')) $('p3r-guide-txt').textContent = t.guideCopy[activeTabName] || t.guideCopy.main;
+
+      document.querySelectorAll('#range-grp .cmd-btn[data-range]').forEach((btn) => {
+        const lbl = btn.querySelector('.cmd-lbl');
+        if (lbl && t.ranges[btn.dataset.range]) lbl.textContent = t.ranges[btn.dataset.range];
+      });
+      if ($('btn-sync')) {
+        $('btn-sync').title = t.btnSyncTitle;
+        const l = $('btn-sync').querySelector('.cmd-lbl');
+        if (l) l.textContent = t.btnSync;
+      }
+      if ($('btn-rebuild')) {
+        $('btn-rebuild').title = t.btnRebuildTitle;
+        const l = $('btn-rebuild').querySelector('.cmd-lbl');
+        if (l) l.textContent = t.btnRebuild;
+      }
+      if ($('btn-csv')) {
+        $('btn-csv').title = t.btnCsvTitle;
+        const l = $('btn-csv').querySelector('.cmd-lbl');
+        if (l) l.textContent = t.btnCsv;
+      }
+      if ($('btn-lang')) $('btn-lang').title = t.langBtnTitle;
+      if ($('lbl-lang')) $('lbl-lang').textContent = t.langBtnLabel;
+
+      if ($('d-close-lbl')) $('d-close-lbl').textContent = t.drawerClose;
+      if ($('d-copy-id')) $('d-copy-id').textContent = t.drawerCopyId;
+      if ($('d-copy-md')) $('d-copy-md').textContent = t.drawerCopyMd;
+      const kvSpans = document.querySelectorAll('#d-kv span');
+      t.drawerKv.forEach((txt, i) => { if (kvSpans[i]) kvSpans[i].textContent = txt; });
+
+      updateDateClock();
+      if (currentData) renderUI(currentData);
+      if ($('s-drawer').classList.contains('open') && selectedSession) openSessionDrawer(selectedSession);
+      requestAnimationFrame(() => {
+        moveTabCursor(tabBtns.find((b) => b.dataset.tab === activeTabName));
+        if (activeTabName === 'main') moveMainShard(curMenuBtn || menuBtns[0]);
+      });
+      if (showNotification) window.showToast(t.toastLangSwitched);
+    }
+
+    function toggleLocale(evt) {
+      if (evt && typeof evt.clientX === 'number' && (evt.clientX || evt.clientY)) {
+        spawnPrismBurst(evt.clientX, evt.clientY);
+      }
+      applyLocale(currentLang === 'zh-CN' ? 'en' : 'zh-CN', true);
+    }
+    if ($('btn-lang')) $('btn-lang').addEventListener('click', toggleLocale);
 
     window.addEventListener('message', (ev) => {
       const msg = ev.data;
@@ -2802,11 +3099,12 @@
       if (msg.command === 'loadStats' && msg.data) {
         renderUI(msg.data);
       } else if (msg.command === 'error' && window.location.protocol !== 'file:') {
-        window.showToast('SYNC ERROR: ' + msg.message);
+        window.showToast(L().toastSyncErr(msg.message));
       }
     });
 
     const FALLBACK_TELEMETRY = {"summary":{"total_tokens":1000000000,"total_input_tokens":86000000,"total_cached_tokens":905000000,"total_output_tokens":9000000,"total_thinking_tokens":3100000,"total_sessions":44,"total_turns":3680,"cache_hit_rate_pct":91.3,"total_tool_calls":6420,"total_tool_errors":142,"tool_success_rate_pct":97.8},"quota":{"rolling_window_hours":5,"window_tokens":48500000,"window_turns":280,"window_sessions":4,"seconds_to_reset":3600,"reset_countdown":"1h","is_active":true,"is_recent":true,"active_model":"Gemini 4 Neon","status":"Healthy","gemini":{"tokens":48500000,"turns":280,"sessions":4,"limit_tokens":100000000,"pct":49,"active_model":"Gemini 4 Neon"},"claude":{"tokens":0,"turns":0,"sessions":0,"limit_tokens":15000000,"pct":0,"active_model":"Claude Opus 5.5"}},"live_quota":{"is_live":true,"stale":false,"fetched_at":1795500000000,"user_name":"Starlight User","user_email":"demo@example.com","tier_name":"Google AI Ultra","prompt_credits":500,"flow_credits":100,"gemini":{"label":"Gemini 4 Neon","remaining_fraction":0.94,"remaining_pct":94,"used_pct":6,"reset_time":"2026-11-24T12:00:00Z"},"claude":{"label":"Claude Opus 5.5","remaining_pct":100,"used_pct":0,"reset_time":"2026-11-26T12:00:00Z"}},"models_list":[{"name":"Gemini 4 Carbon","total":520000000,"input":42000000,"cached":474000000,"output":4000000,"thinking":1500000,"turns":1840,"sessions":12,"share_pct":52},{"name":"Gemini 4 Neon","total":310000000,"input":28000000,"cached":279000000,"output":3000000,"thinking":1100000,"turns":1120,"sessions":18,"share_pct":31},{"name":"Gemini 4 Hydrogen","total":120000000,"input":12000000,"cached":106500000,"output":1500000,"thinking":500000,"turns":540,"sessions":10,"share_pct":12},{"name":"Claude Opus 5.5","total":50000000,"input":4000000,"cached":45500000,"output":500000,"thinking":0,"turns":180,"sessions":4,"share_pct":5}],"daily":[{"date":"2026-11-18","input":10000000,"cached":110000000,"output":1000000,"thinking":350000,"total":121000000,"sessions":5,"turns":420},{"date":"2026-11-19","input":12000000,"cached":125000000,"output":1200000,"thinking":420000,"total":138200000,"sessions":6,"turns":490},{"date":"2026-11-20","input":11000000,"cached":120000000,"output":1100000,"thinking":380000,"total":132100000,"sessions":6,"turns":470},{"date":"2026-11-21","input":13000000,"cached":135000000,"output":1300000,"thinking":450000,"total":149300000,"sessions":7,"turns":540},{"date":"2026-11-22","input":14000000,"cached":145000000,"output":1500000,"thinking":520000,"total":160500000,"sessions":7,"turns":590},{"date":"2026-11-23","input":15000000,"cached":150000000,"output":1600000,"thinking":550000,"total":166600000,"sessions":8,"turns":630},{"date":"2026-11-24","input":11000000,"cached":120000000,"output":1300000,"thinking":430000,"total":132300000,"sessions":5,"turns":540}],"all_daily":[{"date":"2026-11-18","input":10000000,"cached":110000000,"output":1000000,"thinking":350000,"total":121000000,"sessions":5,"turns":420},{"date":"2026-11-19","input":12000000,"cached":125000000,"output":1200000,"thinking":420000,"total":138200000,"sessions":6,"turns":490},{"date":"2026-11-20","input":11000000,"cached":120000000,"output":1100000,"thinking":380000,"total":132100000,"sessions":6,"turns":470},{"date":"2026-11-21","input":13000000,"cached":135000000,"output":1300000,"thinking":450000,"total":149300000,"sessions":7,"turns":540},{"date":"2026-11-22","input":14000000,"cached":145000000,"output":1500000,"thinking":520000,"total":160500000,"sessions":7,"turns":590},{"date":"2026-11-23","input":15000000,"cached":150000000,"output":1600000,"thinking":550000,"total":166600000,"sessions":8,"turns":630},{"date":"2026-11-24","input":11000000,"cached":120000000,"output":1300000,"thinking":430000,"total":132300000,"sessions":5,"turns":540}],"hourly":[{"hour":0,"sessions":1,"turns":63,"tokens":17045455},{"hour":1,"sessions":1,"turns":42,"tokens":11363636},{"hour":2,"sessions":1,"turns":26,"tokens":7102273},{"hour":3,"sessions":1,"turns":21,"tokens":5681818},{"hour":4,"sessions":1,"turns":16,"tokens":4261364},{"hour":5,"sessions":1,"turns":16,"tokens":4261364},{"hour":6,"sessions":1,"turns":21,"tokens":5681818},{"hour":7,"sessions":1,"turns":31,"tokens":8522727},{"hour":8,"sessions":1,"turns":63,"tokens":17045455},{"hour":9,"sessions":2,"turns":125,"tokens":34090909},{"hour":10,"sessions":4,"turns":199,"tokens":53977273},{"hour":11,"sessions":5,"turns":235,"tokens":63920455},{"hour":12,"sessions":5,"turns":272,"tokens":73863636},{"hour":13,"sessions":5,"turns":251,"tokens":68181818},{"hour":14,"sessions":5,"turns":261,"tokens":71022727},{"hour":15,"sessions":6,"turns":293,"tokens":79545455},{"hour":16,"sessions":6,"turns":314,"tokens":85227273},{"hour":17,"sessions":5,"turns":240,"tokens":65340909},{"hour":18,"sessions":4,"turns":199,"tokens":53977273},{"hour":19,"sessions":4,"turns":220,"tokens":59659091},{"hour":20,"sessions":4,"turns":209,"tokens":56818182},{"hour":21,"sessions":5,"turns":251,"tokens":68181818},{"hour":22,"sessions":4,"turns":188,"tokens":51136364},{"hour":23,"sessions":2,"turns":125,"tokens":34090907}],"recent_sessions":[{"convo_id":"00000000-0000-4000-8000-000000000001","title":"P3R Dashboard Shader Tuning","project":"Demo Workspace","workspace_path":"","surface":"Core","is_active":true,"is_recent":true,"date":"2026-11-24","created_at":"2026-11-24 10:15:00","duration_sec":1840,"turn_count":42,"total_tokens":58400000,"input_tokens":4600000,"cached_tokens":53100000,"output_tokens":700000,"thinking_tokens":210000,"tool_counts":{"read_file":18,"edit_file":12,"run_command":8},"tool_errors":0,"model":"Gemini 4 Carbon","models_used":["Gemini 4 Carbon"]},{"convo_id":"00000000-0000-4000-8000-000000000002","title":"Sidecar Bridge Integration","project":"Demo Workspace","workspace_path":"","surface":"Core","is_active":true,"is_recent":true,"date":"2026-11-24","created_at":"2026-11-24 09:05:00","duration_sec":1260,"turn_count":31,"total_tokens":42100000,"input_tokens":3900000,"cached_tokens":37700000,"output_tokens":500000,"thinking_tokens":160000,"tool_counts":{"read_file":14,"write_file":6,"run_command":5},"tool_errors":1,"model":"Gemini 4 Neon","models_used":["Gemini 4 Neon"]},{"convo_id":"00000000-0000-4000-8000-000000000003","title":"Prompt Cache Analysis","project":"Demo Workspace","workspace_path":"","surface":"Core","is_active":false,"is_recent":false,"date":"2026-11-23","created_at":"2026-11-23 19:40:00","duration_sec":950,"turn_count":24,"total_tokens":31800000,"input_tokens":2800000,"cached_tokens":28600000,"output_tokens":400000,"thinking_tokens":120000,"tool_counts":{"read_file":11,"run_command":4},"tool_errors":0,"model":"Gemini 4 Hydrogen","models_used":["Gemini 4 Hydrogen"]}]};
+    applyLocale(currentLang, false);
     renderUI(FALLBACK_TELEMETRY);
 
     if (vscode) {
